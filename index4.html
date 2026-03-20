@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mothman - Les Origines du Mythe</title>
+    
+    <link rel="icon" type="image/png" href="icon.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Animate.css pour des transitions fluides -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <!-- Configuration Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        canva: {
+                            teal: '#00C4CC',
+                            purple: '#8B3DFF',
+                            blue: '#5433FF',
+                            bg: '#F2F2F2',
+                            text: '#0E1318',
+                            gray: '#5F6368',
+                            red: '#FF4B4B'
+                        }
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.6s ease-out forwards',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #F8F9FA;
+            color: #0E1318;
+            overflow: hidden; /* Empêche le scroll global pour l'effet split-screen */
+        }
+        @media (max-width: 1024px) {
+            body { overflow-y: auto; }
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #00C4CC 0%, #5433FF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .card-fact {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-fact:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="flex flex-col h-screen font-sans">
+
+    <!-- Barre de Navigation -->
+    <nav class="bg-white/80 backdrop-blur-md border-b border-gray-200 z-50">
+        <div class="max-w-full mx-auto px-6 h-16 flex justify-between items-center">
+            <div class="flex items-center gap-8">
+                <a href="index.html" class="flex items-center gap-2 group">
+                    <div class="w-8 h-8 rounded bg-gray-900 flex items-center justify-center text-canva-red">
+                        <i class="fa-solid fa-eye text-xl"></i>
+                    </div>
+                    <span class="text-xl font-bold tracking-tight text-gray-900">Mothman<span class="font-normal text-gray-500">Exposé</span></span>
+                </a>
+            </div>
+
+            <div class="flex items-center gap-6">
+                <a href="index5.html" class="bg-gray-900 text-white font-bold py-2 px-6 rounded-xl hover:bg-black transition-all flex items-center gap-2">
+                    SUIVANT
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Split Screen Layout -->
+    <div class="flex flex-col lg:flex-row flex-grow overflow-hidden">
+        
+        <!-- GAUCHE : Image Plein Écran -->
+        <div class="w-full lg:w-1/2 h-64 lg:h-full relative overflow-hidden group">
+            <img src="silverbrige.png" alt="Le Silver Bridge" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105">
+            <div class="absolute inset-0 bg-gradient-to-r from-black/40 via-transparent to-transparent lg:bg-gradient-to-t"></div>
+            <div class="absolute bottom-8 left-8 right-8 text-white animate__animated animate__fadeInUp">
+                <span class="bg-canva-red px-3 py-1 rounded text-xs font-bold uppercase tracking-widest mb-2 inline-block">Tragédie Finale</span>
+                <h2 class="text-3xl lg:text-4xl font-bold">15 Décembre 1967</h2>
+                <p class="text-gray-200 mt-2 max-w-md italic">"Le pont a vibré une dernière fois avant de s'effondrer dans les eaux glacées de l'Ohio."</p>
+            </div>
+        </div>
+
+        <!-- DROITE : Contenu Défilant (Texte agrandi) -->
+        <div class="w-full lg:w-1/2 h-full overflow-y-auto bg-white p-8 lg:p-20 flex flex-col">
+            
+            <div class="animate__animated animate__fadeInRight">
+                <div class="flex items-center gap-3 text-canva-teal font-bold uppercase tracking-widest text-sm mb-6">
+                    <span class="w-12 h-1 bg-canva-teal rounded-full"></span>
+                    Partie 1 : Les Origines
+                </div>
+                <h1 class="text-4xl lg:text-6xl font-extrabold text-gray-900 mb-8 leading-tight">
+                    Un Fait Divers <br><span class="gradient-text">Devenu Légende</span>
+                </h1>
+                
+                <p class="text-gray-600 text-xl lg:text-2xl mb-12 leading-relaxed font-light">
+                    Tout commence dans la zone "TNT", un ancien complexe de bunkers de la Seconde Guerre mondiale, où l'inexplicable a pris racine et a changé l'histoire de Point Pleasant à jamais.
+                </p>
+
+                <!-- Chronologie agrandie -->
+                <div class="bg-gray-900 rounded-[2rem] p-10 text-white shadow-2xl mb-12">
+                    <h3 class="text-xl font-bold mb-8 flex items-center gap-4 text-canva-teal uppercase tracking-widest border-b border-gray-800 pb-4">
+                        <i class="fa-solid fa-timeline text-2xl"></i> Chronologie des évènements
+                    </h3>
+                    <div class="space-y-10">
+                        <div class="flex gap-6">
+                            <div class="w-1.5 bg-canva-teal rounded-full"></div>
+                            <div>
+                                <span class="text-canva-teal font-bold text-xs uppercase tracking-widest">Novembre 1966</span>
+                                <h4 class="font-bold text-lg lg:text-xl mt-1">Premiers signalements dans la zone TNT</h4>
+                            </div>
+                        </div>
+                        <div class="flex gap-6">
+                            <div class="w-1.5 bg-canva-purple rounded-full"></div>
+                            <div>
+                                <span class="text-canva-purple font-bold text-xs uppercase tracking-widest">1966 - 1967</span>
+                                <h4 class="font-bold text-lg lg:text-xl mt-1">Plus de 100 témoignages enregistrés</h4>
+                            </div>
+                        </div>
+                        <div class="flex gap-6">
+                            <div class="w-1.5 bg-canva-red rounded-full"></div>
+                            <div>
+                                <span class="text-canva-red font-bold text-xs uppercase tracking-widest">Décembre 1967</span>
+                                <h4 class="font-bold text-lg lg:text-xl mt-1">Chute brutale du Silver Bridge</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grille de théories agrandie -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                    <div class="bg-gray-50 p-8 rounded-3xl border border-gray-100 card-fact text-center">
+                        <i class="fa-solid fa-feather-pointed text-canva-teal text-3xl mb-4"></i>
+                        <h4 class="font-bold text-base mb-2">Grue du Canada</h4>
+                        <p class="text-xs text-gray-500 italic">L'explication scientifique officielle.</p>
+                    </div>
+                    <div class="bg-gray-50 p-8 rounded-3xl border border-gray-100 card-fact text-center">
+                        <i class="fa-solid fa-tower-broadcast text-canva-purple text-3xl mb-4"></i>
+                        <h4 class="font-bold text-base mb-2">Psychose</h4>
+                        <p class="text-xs text-gray-500 italic">Un mirage collectif alimenté par la peur.</p>
+                    </div>
+                    <div class="bg-gray-50 p-8 rounded-3xl border border-gray-100 card-fact text-center border-l-canva-red border-l-4">
+                        <i class="fa-solid fa-eye text-canva-red text-3xl mb-4"></i>
+                        <h4 class="font-bold text-base mb-2">Le Présage</h4>
+                        <p class="text-xs text-gray-500 italic">L'entité qui venait nous prévenir.</p>
+                    </div>
+                </div>
+
+                <!-- Footer Navigation -->
+                <div class="flex justify-between items-center pt-10 border-t border-gray-100 mt-auto">
+                    <a href="index3.html" class="text-gray-400 font-bold text-sm hover:text-canva-purple transition-all flex items-center gap-3">
+                        <i class="fa-solid fa-chevron-left"></i> RETOUR
+                    </a>
+                    <div class="flex gap-2">
+                         <div class="w-14 h-2 rounded-full bg-canva-teal"></div>
+                         <div class="w-2 h-2 rounded-full bg-gray-200"></div>
+                         <div class="w-2 h-2 rounded-full bg-gray-200"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

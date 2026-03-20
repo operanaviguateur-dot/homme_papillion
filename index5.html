@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mothman - Analyse Cinématographique</title>
+    
+    <link rel="icon" type="image/png" href="icon.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Configuration Tailwind (Identique à index.html) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        canva: {
+                            teal: '#00C4CC',
+                            purple: '#8B3DFF',
+                            blue: '#5433FF',
+                            bg: '#F2F2F2',
+                            text: '#0E1318',
+                            gray: '#5F6368',
+                            red: '#FF4B4B'
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #F8F9FA;
+            color: #0E1318;
+            overflow-x: hidden;
+        }
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(139, 61, 255, 0.1);
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #00C4CC 0%, #7D2AE8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .blob {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(135deg, rgba(84, 51, 255, 0.1) 0%, rgba(139,61,255,0.1) 100%);
+            filter: blur(80px);
+            border-radius: 50%;
+            z-index: -1;
+        }
+        .video-overlay {
+            background: linear-gradient(0deg, rgba(14, 19, 24, 0.8) 0%, transparent 100%);
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen font-sans">
+
+    <!-- Blobs décoratifs -->
+    <div class="blob" style="top: -10%; right: -5%;"></div>
+
+    <!-- Barre de Navigation -->
+    <nav class="bg-white/80 backdrop-blur-md border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-[1920px] mx-auto px-6 h-16 flex justify-between items-center">
+            <div class="flex items-center gap-8">
+                <a href="index.html" class="flex items-center gap-2 group">
+                    <div class="w-8 h-8 rounded bg-gradient-to-br from-gray-800 to-black flex items-center justify-center text-canva-red transition-transform group-hover:rotate-12">
+                        <i class="fa-solid fa-eye text-xl"></i>
+                    </div>
+                    <span class="text-xl font-bold tracking-tight text-gray-900">Mothman<span class="font-normal text-gray-500">Exposé</span></span>
+                </a>
+            </div>
+
+            <div class="flex items-center gap-6">
+                <div class="hidden sm:flex items-center gap-2 text-gray-500 font-medium bg-gray-50 px-4 py-2 rounded-full border border-gray-100">
+                    <i class="fa-solid fa-film text-canva-purple"></i>
+                    <span>Analyse Filmique</span>
+                </div>
+                
+                <a href="index6.html" class="bg-canva-purple text-white font-bold py-2.5 px-6 rounded-xl hover:bg-purple-700 transition-all hover:scale-105 shadow-lg flex items-center gap-2">
+                    SUIVANT
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- En-tête de section -->
+    <header class="pt-16 pb-12 px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-gray-100 shadow-sm mb-6">
+                <span class="w-2 h-2 rounded-full bg-canva-teal"></span>
+                <span class="text-sm font-bold text-gray-600">Partie 02 : Étude de l'œuvre</span>
+            </div>
+            <h1 class="text-4xl md:text-6xl font-bold mb-6 text-gray-900">
+                Analyse de <br><span class="gradient-text">La Prophétie des Ombres</span>
+            </h1>
+            <p class="text-lg text-gray-500 max-w-2xl mx-auto">
+                Comment Mark Pellington utilise le langage cinématographique pour transformer une légende urbaine en une expérience sensorielle.
+            </p>
+        </div>
+    </header>
+
+    <!-- Contenu Principal -->
+    <section class="py-8 px-6 max-w-[1200px] mx-auto mb-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            
+            <!-- Colonne Vidéo/Visuel (Cliquable vers exemple.fr) -->
+            <div class="lg:col-span-7">
+                <a href="lecteur.html" target="_blank" class="block bg-gray-900 rounded-[2rem] overflow-hidden shadow-2xl relative aspect-video card-hover group cursor-pointer">
+                    <!-- Image du film ajoutée ici -->
+                    <img src="miroirminiature.png" alt="Scène du miroir - Mothman" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    
+                    <div class="absolute inset-0 video-overlay flex flex-col justify-end p-8">
+                        <div class="flex items-center gap-4 mb-2">
+                            <div class="w-12 h-12 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center text-white group-hover:bg-canva-purple transition-colors">
+                                <i class="fa-solid fa-play"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-white font-bold text-xl">L'extrait : Scène du miroir</h3>
+                                <p class="text-white/60 text-sm">Cliquer pour voir la scène d'analyse</p>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <div class="mt-8 bg-white p-8 rounded-3xl border border-gray-100 shadow-sm">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-quote-left text-canva-purple"></i>
+                        Note d'intention
+                    </h3>
+                    <p class="text-gray-600 italic leading-relaxed">
+                        "Je ne voulais pas faire un film de monstre, mais un film sur le deuil et l'obsession. Le Mothman est la manifestation physique de notre peur de l'inconnu."
+                    </p>
+                    <p class="mt-4 text-sm font-bold text-gray-400">— Mark Pellington</p>
+                </div>
+            </div>
+
+            <!-- Colonne Analyse Textuelle -->
+            <div class="lg:col-span-5 space-y-6">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">Les codes utilisés</h2>
+                
+                <!-- Carte Code 1 -->
+                <div class="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm card-hover">
+                    <div class="flex gap-4">
+                        <div class="w-12 h-12 bg-canva-teal/10 rounded-2xl flex items-center justify-center text-canva-teal shrink-0">
+                            <i class="fa-solid fa-eye-slash text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-900">Le Hors-Champ</h4>
+                            <p class="text-sm text-gray-500 mt-1">La créature n'est jamais montrée frontalement, renforçant le sentiment de paranoïa.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carte Code 2 -->
+                <div class="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm card-hover">
+                    <div class="flex gap-4">
+                        <div class="w-12 h-12 bg-canva-purple/10 rounded-2xl flex items-center justify-center text-canva-purple shrink-0">
+                            <i class="fa-solid fa-ear-listen text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-900">Fréquences Basses</h4>
+                            <p class="text-sm text-gray-500 mt-1">Le sound design utilise des infrasons pour provoquer une gêne physique chez le spectateur.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carte Code 3 -->
+                <div class="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm card-hover">
+                    <div class="flex gap-4">
+                        <div class="w-12 h-12 bg-canva-red/10 rounded-2xl flex items-center justify-center text-canva-red shrink-0">
+                            <i class="fa-solid fa-palette text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-900">Tonalités Froides</h4>
+                            <p class="text-sm text-gray-500 mt-1">Une colorimétrie désaturée (bleu/gris) qui souligne l'isolement de Point Pleasant.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-6">
+                    <a href="index6.html" class="w-full bg-gray-900 text-white font-bold py-4 rounded-2xl flex items-center justify-center gap-3 hover:bg-gray-800 transition-all shadow-xl">
+                        Approfondir l'analyse
+                        <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pied de page -->
+    <footer class="bg-white border-t border-gray-100 pt-12 pb-8 px-6 mt-auto">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-eye text-2xl text-canva-purple"></i>
+                <span class="font-bold text-xl text-gray-900">Mothman Exposé</span>
+            </div>
+            <div class="text-gray-400 text-sm font-medium">
+                Page 5 sur 16 • Analyse Cinéma
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

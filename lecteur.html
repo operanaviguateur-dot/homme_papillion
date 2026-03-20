@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mothman - Lecteur Vidéo</title>
+    
+    <link rel="icon" type="image/png" href="icon.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Animate.css pour les entrées de page -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <!-- Configuration Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        canva: {
+                            teal: '#00C4CC',
+                            purple: '#8B3DFF',
+                            blue: '#5433FF',
+                            bg: '#F2F2F2',
+                            text: '#0E1318',
+                            gray: '#5F6368',
+                            red: '#FF4B4B'
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #F8F9FA;
+            color: #0E1318;
+            overflow-x: hidden;
+        }
+        .blob {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 196, 204, 0.08) 0%, rgba(84, 51, 255, 0.05) 100%);
+            filter: blur(100px);
+            border-radius: 50%;
+            z-index: -1;
+        }
+        /* Customisation du lecteur vidéo pour l'intégrer au design blanc */
+        video {
+            border-radius: 1.5rem;
+            outline: none;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen font-sans relative">
+
+    <!-- Décorations de fond animées -->
+    <div class="blob animate-pulse-slow" style="top: -10%; left: -5%;"></div>
+    <div class="blob animate-pulse-slow" style="bottom: -10%; right: -5%; opacity: 0.6;"></div>
+
+    <!-- Barre de Navigation (Style Exposé) -->
+    <nav class="bg-white/80 backdrop-blur-md border-b border-gray-200 sticky top-0 z-50 animate__animated animate__fadeInDown">
+        <div class="max-w-[1920px] mx-auto px-6 h-16 flex justify-between items-center">
+            <div class="flex items-center gap-8">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded bg-gradient-to-br from-gray-800 to-black flex items-center justify-center text-canva-red">
+                        <i class="fa-solid fa-eye text-xl"></i>
+                    </div>
+                    <span class="text-xl font-bold tracking-tight text-gray-900 hidden sm:block">Mothman<span class="font-normal text-gray-500">Exposé</span></span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-6">
+                <div class="hidden md:flex items-center gap-2 text-gray-500 font-medium bg-gray-50 px-4 py-2 rounded-full border border-gray-100">
+                    <i class="fa-solid fa-film text-canva-purple animate-pulse"></i>
+                    <span>Extrait Vidéo</span>
+                </div>
+                <a href="index5.html" class="bg-gray-100 text-gray-700 font-bold py-2.5 px-6 rounded-xl hover:bg-gray-200 transition-all flex items-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Retour à l'analyse
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenu Principal -->
+    <main class="flex-grow py-8 px-6 w-full max-w-7xl mx-auto">
+        
+        <!-- En-tête -->
+        <header class="mb-8 text-center animate__animated animate__fadeInUp">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4 text-gray-900 tracking-tight">La Prophétie des Ombres</h1>
+            <div class="flex flex-wrap items-center justify-center gap-3 text-sm font-medium text-gray-500">
+                <span class="px-3 py-1 bg-white border border-gray-200 rounded-full shadow-sm">2002</span>
+                <span class="px-3 py-1 bg-white border border-gray-200 rounded-full shadow-sm">12+</span>
+                <span class="px-3 py-1 bg-white border border-gray-200 rounded-full shadow-sm">1h 59m</span>
+                <span class="px-3 py-1 bg-canva-teal/10 text-canva-teal font-bold rounded-full border border-canva-teal/20">HD</span>
+            </div>
+        </header>
+
+        <!-- Zone Vidéo Principale -->
+        <div class="w-full mb-12 animate__animated animate__zoomIn animate__delay-1s">
+            <div class="relative w-full aspect-video bg-black rounded-3xl overflow-hidden shadow-2xl border-4 border-white/50 ring-1 ring-gray-200">
+                <video id="mothmanVideo" class="w-full h-full object-cover" controls preload="metadata" poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25' viewBox='0 0 1200 800'%3E%3Crect width='1200' height='800' fill='%230E1318'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='24' fill='%23ffffff'%3EExtrait vidéo : La scène du miroir%3C/text%3E%3C/svg%3E">
+                    <source src="extrait.mp4" type="video/mp4">
+                    Votre navigateur ne supporte pas la lecture de vidéos HTML5.
+                </video>
+            </div>
+        </div>
+
+        <!-- Informations et Analyse (Grille style Canva) -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 animate__animated animate__fadeInUp animate__delay-1s">
+            
+            <!-- Colonne Description et Analyse -->
+            <div class="lg:col-span-2 space-y-8">
+                <div class="bg-white p-8 rounded-[2rem] border border-gray-100 shadow-sm transition-shadow hover:shadow-md">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-blue-50 text-canva-blue flex items-center justify-center">
+                            <i class="fa-solid fa-quote-left"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold text-gray-900">Extrait : La scène du miroir</h2>
+                    </div>
+                    <p class="text-gray-500 leading-relaxed text-lg">
+                        Un journaliste endeuillé enquête sur de mystérieuses apparitions dans une petite ville. Dans cette scène clé, la frontière entre réalité et hallucination s'effondre.
+                    </p>
+                </div>
+
+                <div class="bg-purple-50 p-8 rounded-[2rem] border border-purple-100 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-6 opacity-5">
+                        <i class="fa-solid fa-magnifying-glass text-8xl text-canva-purple"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 flex items-center gap-2 relative z-10">
+                        <span class="w-2 h-6 bg-canva-purple rounded-full inline-block"></span>
+                        Analyse de la mise en scène
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed relative z-10">
+                        Observez l'utilisation obsessionnelle des reflets et de la profondeur de champ. La tension psychologique est maintenue par un montage alterné oppressant entre le visage du protagoniste et l'obscurité béante derrière lui. Le sound design utilise des fréquences sourdes pour instiller une véritable paranoïa.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Colonne Métadonnées (Tags) -->
+            <div class="bg-white p-8 rounded-[2rem] border border-gray-100 shadow-sm h-fit">
+                <h3 class="text-lg font-bold text-gray-900 mb-6 border-b border-gray-100 pb-4">Détails de l'œuvre</h3>
+                
+                <div class="space-y-6">
+                    <div>
+                        <span class="block text-sm font-bold text-gray-400 uppercase tracking-wider mb-2">Réalisateur</span>
+                        <span class="text-gray-900 font-medium bg-gray-50 px-3 py-1.5 rounded-lg border border-gray-100">Mark Pellington</span>
+                    </div>
+                    
+                    <div>
+                        <span class="block text-sm font-bold text-gray-400 uppercase tracking-wider mb-2">Distribution</span>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-gray-700 text-sm bg-gray-50 px-3 py-1.5 rounded-lg border border-gray-100">Richard Gere</span>
+                            <span class="text-gray-700 text-sm bg-gray-50 px-3 py-1.5 rounded-lg border border-gray-100">Laura Linney</span>
+                            <span class="text-gray-700 text-sm bg-gray-50 px-3 py-1.5 rounded-lg border border-gray-100">Will Patton</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <span class="block text-sm font-bold text-gray-400 uppercase tracking-wider mb-2">Genres</span>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-canva-purple text-sm font-medium bg-purple-50 px-3 py-1.5 rounded-full">Thrillers</span>
+                            <span class="text-canva-purple text-sm font-medium bg-purple-50 px-3 py-1.5 rounded-full">Horreur psychologique</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="bg-white border-t border-gray-100 pt-8 pb-8 px-6 mt-auto w-full">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2 group cursor-pointer">
+                <i class="fa-solid fa-eye text-xl text-canva-purple group-hover:rotate-12 transition-transform"></i>
+                <span class="font-bold text-gray-900">Mothman Exposé</span>
+            </div>
+            <div class="text-gray-400 text-sm font-medium">
+                Lecteur Vidéo Annexe
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const video = document.getElementById('mothmanVideo');
+        
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                video.play().catch(error => {
+                    console.log("Lecture automatique en attente d'une interaction utilisateur.");
+                });
+            }, 1000);
+        });
+    </script>
+
+</body>
+</html>

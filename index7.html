@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mothman - Conclusion Finale</title>
+    
+    <link rel="icon" type="image/png" href="icon.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <!-- Configuration Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        canva: {
+                            teal: '#00C4CC',
+                            purple: '#8B3DFF',
+                            blue: '#5433FF',
+                            bg: '#F2F2F2',
+                            text: '#0E1318',
+                            gray: '#5F6368',
+                            red: '#FF4B4B'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #F8F9FA;
+            color: #0E1318;
+            overflow-x: hidden;
+        }
+        .summary-card {
+            transition: all 0.4s ease;
+        }
+        .summary-card:hover {
+            transform: scale(1.02);
+            border-color: #8B3DFF;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #0E1318 0%, #1a202c 100%);
+        }
+        .mothman-frame {
+            border: 4px solid #0E1318;
+            padding: 8px;
+            background: white;
+            box-shadow: 15px 15px 0px rgba(139, 61, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen font-sans">
+
+    <!-- Barre de Navigation -->
+    <nav class="bg-white/80 backdrop-blur-md border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-[1920px] mx-auto px-6 h-16 flex justify-between items-center">
+            <div class="flex items-center gap-8">
+                <a href="index.html" class="flex items-center gap-2 group">
+                    <div class="w-8 h-8 rounded bg-gray-900 flex items-center justify-center text-canva-red transition-transform group-hover:rotate-12">
+                        <i class="fa-solid fa-eye text-xl"></i>
+                    </div>
+                    <span class="text-xl font-bold tracking-tight text-gray-900">Mothman<span class="font-normal text-gray-500">Exposé</span></span>
+                </a>
+            </div>
+            <div class="text-sm font-bold text-gray-400 uppercase tracking-widest">Synthèse Finale</div>
+        </div>
+    </nav>
+
+    <!-- Contenu Principal -->
+    <main class="flex-grow flex flex-col items-center justify-center py-12 px-6 max-w-5xl mx-auto">
+        
+        <header class="relative w-full text-center mb-16 animate__animated animate__fadeInDown">
+            <div class="max-w-3xl mx-auto">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6 text-gray-900">Conclusion de l'Exposé</h1>
+                <div class="h-1.5 w-24 bg-canva-purple mx-auto rounded-full"></div>
+            </div>
+            
+            <!-- Illustration Mothman agrandie, décalée et encadrée -->
+            <div class="hidden lg:block absolute -right-48 -top-20 animate__animated animate__fadeInRight">
+                <div class="mothman-frame transform rotate-3">
+                    <img src="conclusion.png" alt="Mothman Silhouette" class="w-72 h-auto block">
+                </div>
+            </div>
+        </header>
+
+        <!-- Les 3 Éléments Clés -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20 w-full">
+            
+            <!-- Clé 1 -->
+            <div class="summary-card bg-white p-8 rounded-[2rem] border border-gray-100 shadow-sm animate__animated animate__fadeInLeft" style="animation-delay: 0.2s;">
+                <div class="text-canva-teal mb-6">
+                    <i class="fa-solid fa-calendar-days text-3xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-4">Légende historique</h3>
+                <p class="text-gray-500">Apparitions mystérieuses à Point Pleasant durant les années soixante.</p>
+            </div>
+
+            <!-- Clé 2 -->
+            <div class="summary-card bg-white p-8 rounded-[2rem] border border-gray-100 shadow-sm animate__animated animate__fadeInUp" style="animation-delay: 0.4s;">
+                <div class="text-canva-purple mb-6">
+                    <i class="fa-solid fa-film text-3xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-4">Impact cinématographique</h3>
+                <p class="text-gray-500">Une œuvre qui explore l’obsession et le deuil.</p>
+            </div>
+
+            <!-- Clé 3 -->
+            <div class="summary-card bg-white p-8 rounded-[2rem] border border-gray-100 shadow-sm animate__animated animate__fadeInRight" style="animation-delay: 0.6s;">
+                <div class="text-canva-blue mb-6">
+                    <i class="fa-solid fa-users-viewfinder text-3xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-4">Analyse sociologique</h3>
+                <p class="text-gray-500">Miroir fascinant de nos angoisses collectives face à l'irrationnel.</p>
+            </div>
+
+        </div>
+
+        <!-- Bouton Terminer -->
+        <div class="animate__animated animate__zoomIn animate__delay-1s text-center">
+            <a href="fin.html" class="group relative inline-flex items-center justify-center px-12 py-6 text-2xl font-black text-white bg-gray-900 rounded-[2rem] overflow-hidden transition-all hover:scale-105 active:scale-95 shadow-2xl">
+                <span class="relative z-10">TERMINER</span>
+                <i class="fa-solid fa-check-double ml-4 relative z-10 transition-transform group-hover:rotate-12"></i>
+                <div class="absolute inset-0 bg-gradient-to-r from-canva-purple to-canva-blue opacity-0 group-hover:opacity-100 transition-opacity"></div>
+            </a>
+            <p class="mt-6 text-gray-400 font-medium text-center italic">Cliquer pour clore officiellement la session</p>
+        </div>
+
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="bg-white border-t border-gray-100 py-8 px-6 w-full mt-auto">
+        <div class="max-w-7xl mx-auto flex justify-between items-center text-gray-400 text-sm">
+            <a href="index6.html" class="hover:text-canva-purple transition-colors font-bold flex items-center gap-2">
+                <i class="fa-solid fa-arrow-left"></i> Précédent
+            </a>
+            <span>Page finale de contenu</span>
+        </div>
+    </footer>
+
+</body>
+</html>

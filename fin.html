@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mothman - Fin de l'exposé</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Canvas Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        canva: {
+                            teal: '#00C4CC',
+                            purple: '#8B3DFF',
+                            blue: '#5433FF',
+                            bg: '#F2F2F2',
+                            text: '#0E1318',
+                            gray: '#5F6368',
+                            red: '#FF4B4B'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            /* Utilisation de l'image téléchargée comme arrière-plan plein écran */
+            background-image: url('fondfin.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Overlay sombre pour assurer la lisibilité du texte si l'image est trop claire */
+        body::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: 0;
+        }
+
+        .star-container {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        main {
+            position: relative;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="font-sans">
+
+    <div class="star-container" id="stars"></div>
+
+    <main class="max-w-2xl w-full mx-6">
+        <div class="bg-white/95 backdrop-blur-sm p-12 rounded-[3rem] shadow-2xl border border-white/20 text-center animate__animated animate__zoomIn">
+            
+            <!-- Icône de fin -->
+            <div class="inline-flex items-center justify-center w-24 h-24 bg-canva-teal/10 rounded-full mb-8 animate__animated animate__bounceIn animate__delay-1s">
+                <i class="fa-solid fa-graduation-cap text-4xl text-canva-teal"></i>
+            </div>
+
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+                Merci de votre <br>
+                <span class="text-canva-purple">attention !</span>
+            </h1>
+
+            <p class="text-gray-500 text-lg mb-10 leading-relaxed">
+                L'exposé sur le Mothman et la légende de Point Pleasant est maintenant terminé. J'espère que ce voyage entre mythe et réalité vous a captivé.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="index.html" class="inline-flex items-center justify-center px-8 py-4 bg-gray-900 text-white font-bold rounded-2xl hover:bg-black transition-all hover:scale-105 shadow-lg group">
+                    <i class="fa-solid fa-house mr-3 opacity-60 transition-transform group-hover:-translate-y-1"></i>
+                    Retour à l'accueil
+                </a>
+                
+                <button onclick="fireConfetti()" class="inline-flex items-center justify-center px-8 py-4 bg-white border-2 border-gray-200 text-gray-700 font-bold rounded-2xl hover:border-canva-purple hover:text-canva-purple transition-all shadow-sm">
+                    Rejouer l'éclat
+                    <i class="fa-solid fa-sparkles ml-3"></i>
+                </button>
+            </div>
+
+            <div class="mt-12 pt-8 border-t border-gray-100">
+                <p class="text-sm text-gray-400 font-medium italic">
+                    "La curiosité est l'un des plus grands secrets du bonheur."
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Fonction pour lancer les confettis
+        function fireConfetti() {
+            const count = 200;
+            const defaults = {
+                origin: { y: 0.7 },
+                zIndex: 1000
+            };
+
+            function fire(particleRatio, opts) {
+                confetti({
+                    ...defaults,
+                    ...opts,
+                    particleCount: Math.floor(count * particleRatio)
+                });
+            }
+
+            fire(0.25, {
+                spread: 26,
+                startVelocity: 55,
+            });
+            fire(0.2, {
+                spread: 60,
+            });
+            fire(0.35, {
+                spread: 100,
+                decay: 0.91,
+                scalar: 0.8
+            });
+            fire(0.1, {
+                spread: 120,
+                startVelocity: 25,
+                decay: 0.92,
+                scalar: 1.2
+            });
+            fire(0.1, {
+                spread: 120,
+                startVelocity: 45,
+            });
+        }
+
+        // Lancement automatique au chargement
+        window.onload = () => {
+            setTimeout(fireConfetti, 500);
+        };
+    </script>
+
+</body>
+</html>

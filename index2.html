@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mothman - Présentation du Sujet</title>
+    
+    <link rel="icon" type="image/png" href="icon.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Configuration Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        canva: {
+                            teal: '#00C4CC',
+                            purple: '#8B3DFF',
+                            blue: '#5433FF',
+                            bg: '#F2F2F2',
+                            text: '#0E1318',
+                            gray: '#5F6368',
+                            red: '#FF4B4B'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #F8F9FA;
+            color: #0E1318;
+            overflow-x: hidden;
+        }
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 196, 204, 0.1);
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #8B3DFF 0%, #5433FF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .blob {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: linear-gradient(135deg, rgba(0, 196, 204, 0.05) 0%, rgba(139, 61, 255, 0.05) 100%);
+            filter: blur(100px);
+            border-radius: 50%;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen font-sans">
+
+    <!-- Blobs décoratifs -->
+    <div class="blob" style="top: 10%; right: -10%;"></div>
+    <div class="blob" style="bottom: 10%; left: -10%;"></div>
+
+    <!-- Barre de Navigation -->
+    <nav class="bg-white/80 backdrop-blur-md border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-[1920px] mx-auto px-6 h-16 flex justify-between items-center">
+            <div class="flex items-center gap-8">
+                <a href="index.html" class="flex items-center gap-2 group">
+                    <div class="w-8 h-8 rounded bg-gradient-to-br from-gray-800 to-black flex items-center justify-center text-canva-red transition-transform group-hover:scale-110">
+                        <i class="fa-solid fa-eye text-xl"></i>
+                    </div>
+                    <span class="text-xl font-bold tracking-tight text-gray-900">Mothman<span class="font-normal text-gray-500">Exposé</span></span>
+                </a>
+            </div>
+
+            <div class="flex items-center gap-6">
+                <div class="hidden sm:flex items-center gap-2 text-gray-500 font-medium bg-gray-50 px-4 py-2 rounded-full border border-gray-100">
+                    <i class="fa-solid fa-book-open text-canva-purple"></i>
+                    <span>Dossier Thématique</span>
+                </div>
+                <a href="index3.html" class="bg-gray-900 text-white font-bold py-2.5 px-6 rounded-xl hover:bg-black transition-all flex items-center gap-2">
+                    SUIVANT
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenu Principal -->
+    <main class="flex-grow py-16 px-6 max-w-5xl mx-auto">
+        
+        <!-- En-tête de section avec image à droite et affichage entier -->
+        <div class="flex flex-col md:flex-row justify-between items-center gap-8 mb-16">
+            <div class="flex-grow">
+                <div class="flex items-center gap-3 text-canva-purple font-bold uppercase tracking-widest text-sm mb-4">
+                    <span class="w-10 h-1 bg-canva-purple rounded-full"></span>
+                    Présentation
+                </div>
+                <h1 class="text-4xl md:text-6xl font-bold text-gray-900 leading-tight">
+                    Présentation du <br><span class="gradient-text">Sujet & de l'Enquête</span>
+                </h1>
+            </div>
+            
+            <!-- Image imagepapillion.jpg à droite, plus petite et affichée en entier -->
+            <div class="w-full md:w-48 h-64 overflow-hidden rounded-2xl bg-white/50 p-2 shadow-md border border-gray-100 shrink-0 flex items-center justify-center">
+                <img src="imagepapillion.png" alt="Illustration Mothman" class="max-w-full max-h-full object-contain">
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <!-- Colonne Gauche : Texte -->
+            <div class="space-y-8">
+                <div class="p-8 bg-white rounded-3xl border border-gray-100 shadow-sm card-hover">
+                    <h2 class="text-2xl font-bold mb-4 flex items-center gap-3">
+                        <i class="fa-solid fa-newspaper text-canva-teal"></i>
+                        L'Origine du Mythe
+                    </h2>
+                    <p class="text-gray-600 leading-relaxed">
+                        Tout commence avec les travaux du journaliste et chercheur <strong>John Keel</strong>. Son livre, <em>The Mothman Prophecies</em> (1975), compile des centaines de témoignages d'habitants de <strong>Point Pleasant</strong> rapportant des phénomènes paranormaux entre 1966 et 1967.
+                    </p>
+                </div>
+
+                <div class="p-8 bg-white rounded-3xl border border-gray-100 shadow-sm card-hover">
+                    <h2 class="text-2xl font-bold mb-4 flex items-center gap-3">
+                        <i class="fa-solid fa-film text-canva-purple"></i>
+                        Le Film Culte
+                    </h2>
+                    <p class="text-gray-600 leading-relaxed">
+                        Sorti en 2002, <strong>"La Prophétie des Ombres"</strong> transpose cette enquête au cinéma. Le film explore la dimension psychologique : l'Homme-Papillon n'est pas un monstre classique, mais une <strong>entité omnisciente</strong> dont la présence annonce une tragédie inévitable.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Colonne Droite : Visuel/Points Clés -->
+            <div class="bg-gradient-to-br from-canva-purple/10 to-canva-teal/10 rounded-[2rem] p-10 border border-white shadow-inner relative overflow-hidden">
+                <div class="relative z-10">
+                    <h3 class="text-xl font-bold text-gray-800 mb-6 uppercase tracking-wider">Éléments Clés de l'Exposé :</h3>
+                    
+                    <ul class="space-y-6">
+                        <li class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-white shadow-md flex items-center justify-center flex-shrink-0 text-canva-red">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900">Légende historique</h4>
+                                <p class="text-sm text-gray-500">Apparitions mystérieuses à Point Pleasant durant les années soixante</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-white shadow-md flex items-center justify-center flex-shrink-0 text-canva-purple">
+                                <i class="fa-solid fa-mask"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900">Impact cinématographique</h4>
+                                <p class="text-sm text-gray-500">Une œuvre sensorielle explorant habilement l'obsession et le deuil</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-white shadow-md flex items-center justify-center flex-shrink-0 text-canva-teal">
+                                <i class="fa-solid fa-microscope"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900">Analyse sociologique</h4>
+                                <p class="text-sm text-gray-500">Miroir fascinant de nos angoisses collectives face à l'irrationnel</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Décoration fond droit -->
+                <i class="fa-solid fa-ghost absolute -bottom-10 -right-10 text-[15rem] text-white/20 rotate-12"></i>
+            </div>
+        </div>
+
+        <!-- Boutons Navigation Bas -->
+        <div class="mt-20 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 text-gray-500 font-bold hover:text-canva-purple transition-colors">
+                <i class="fa-solid fa-chevron-left"></i>
+                RETOUR À L'ACCUEIL
+            </a>
+            <div class="flex gap-4">
+                 <div class="w-3 h-3 rounded-full bg-gray-200"></div>
+                 <div class="w-10 h-3 rounded-full bg-canva-purple"></div>
+                 <div class="w-3 h-3 rounded-full bg-gray-200"></div>
+                 <div class="w-3 h-3 rounded-full bg-gray-200"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="bg-white border-t border-gray-100 pt-12 pb-8 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-eye text-2xl text-canva-purple"></i>
+                <span class="font-bold text-xl">Mothman Exposé</span>
+            </div>
+            <div class="text-gray-400 text-sm font-medium">
+                Page 2 sur 16 • Présentation du sujet
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
